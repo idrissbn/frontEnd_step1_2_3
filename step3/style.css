@@ -46,6 +46,51 @@ button {
   cursor: pointer;
 }
 
+nav {
+  text-align: center;
+  padding: 10px;
+}
+
+.recapitulatif {
+  max-width: 1300px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid lightgray;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: cornflowerblue;
+  color: white;
+}
+
+.statuts {
+  white-space: nowrap;
+}
+
+.statuts button {
+  margin: 2px;
+  padding: 6px;
+  font-size: 14px;
+  background-color: lightgray;
+  color: black;
+}
+
+.statuts button:disabled {
+  background-color: cornflowerblue;
+  color: white;
+  cursor: default;
+}
+
 footer {
   text-align: center;
   font-size: 12px;
