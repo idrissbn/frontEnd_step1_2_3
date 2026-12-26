@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des tâches</title>
+  <link rel="stylesheet" href="style.css">
+<script>
+
+// données JSON des variables
+let priorites=[{"idPriorite":1,"priorite":"Très élevée"},{"idPriorite":2,"priorite":"Élevée"},{"idPriorite":3,"priorite":"Modérée"},{"idPriorite":4,"priorite":"Faible"},{"idPriorite":5,"priorite":"Très faible"}];
+
+let listeKanban=[{"idKanban":1,"kanban":"À faire"},{"idKanban":2,"kanban":"En cours"},{"idKanban":3,"kanban":"Terminée"},{"idKanban":4,"kanban":"Annulée"}];
+
+let categories=[{"idCat":1,"cat":"Professionnelle"},{"idCat":2,"cat":"Académique"},{"idCat":3,"cat":"Personnelle"}];
+
+let difficultes=[{"idDifficulte":1,"difficulte":"Très facile"},{"idDifficulte":2,"difficulte":"Facile"},{"idDifficulte":3,"difficulte":"Moyenne"},{"idDifficulte":4,"difficulte":"Difficile"},{"idDifficulte":5,"difficulte":"Très difficile"}];
+
+let unites=[{"idUnite":1,"unite":"Minutes","secondes":60},{"idUnite":2,"unite":"Heures","secondes":3600},{"idUnite":3,"unite":"Jours","secondes":86400}];
+
+
+// lecture des tâches enregistrées dans le localStorage
+let listeTaches=[];
+let dataString=localStorage.getItem("listeTaches");
+if(dataString!=null) listeTaches=JSON.parse(dataString);
+console.log(listeTaches);
+
+
+// attendre que la page soit entièrement chargée avant d'écrire le tableau
+document.onreadystatechange=function(){
+  if(document.readyState=="complete"){
+    displayTasks();
+  }
+}
+
+
+// écrire une ligne du tableau pour chaque tâche
+function displayTasks(){
+
+  let codeHTML="";
+
+  listeTaches.forEach(function(item){
+
+    // retrouver le texte qui correspond à chaque identifiant
+    let unite=unites.find(element => element.idUnite==item.idUnite).unite;
+    let priorite=priorites.find(element => element.idPriorite==item.idPriorite).priorite;
+    let kanban=listeKanban.find(element => element.idKanban==item.idKanban).kanban;
+    let cat=categories.find(element => element.idCat==item.idCat).cat;
+
+    // la difficulté n'est pas obligatoire, on laisse la case vide si elle n'a pas été choisie
+    let difficulte="";
+    if(item.idDifficulte!="") difficulte=difficultes.find(element => element.idDifficulte==item.idDifficulte).difficulte;
+
+    // création de la ligne
+    codeHTML+=`<tr>
+      <td>${item.nom}</td>
+      <td>${item.description}</td>
+      <td>${item.dateCreation}</td>
+      <td>${item.dateFin}</td>
+      <td>${item.duree} ${unite}</td>
+      <td>${priorite}</td>
+      <td>${kanban}</td>
+      <td>${cat}</td>
+      <td>${difficulte}</td>
+    </tr>`;
+  });
+
+  // ajouter les lignes dans le tableau
+  document.getElementById("corpsTableau").insertAdjacentHTML("beforeend",codeHTML);
+
+}
+
+</script>
+</head>
+<body>
+
+  <header>
+    <h1>Ma To-Do List</h1>
+  </header>
+
+  <nav>
+    <a href="step3B.html">Ajouter une tâche</a>
+  </nav>
+
+  <main class="recapitulatif">
+    <h2>Liste des tâches</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Date de création</th>
+          <th>Date de fin</th>
+          <th>Durée</th>
+          <th>Priorité</th>
+          <th>Statut</th>
+          <th>Catégorie</th>
+          <th>Difficulté</th>
+        </tr>
+      </thead>
+      <tbody id="corpsTableau">
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>© Idriss BENSLIMANE, Olivier CHANGO et Latifa FATNASSI - M2 SYNVA - 2026</p>
+  </footer>
+
+</body>
+</html>
